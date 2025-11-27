@@ -209,7 +209,6 @@ export const INVOICES: Invoice[] = [
 export const ATTENDANCE: AttendanceRecord[] = [
   { id: "w1", name: "Ramesh Yadav", role: "Foreman", status: "Present", checkIn: "08:00 AM" },
   { id: "w2", name: "David D'Souza", role: "Mason", status: "Present", checkIn: "08:15 AM" },
-  { id: "w3", name: "Mahesh Babu", role: "Laborer", status: "Absent", checkIn: "--" },
   { id: "w4", name: "Priya Singh", role: "Safety Officer", status: "Present", checkIn: "08:30 AM" },
 ];
 

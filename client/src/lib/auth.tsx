@@ -43,7 +43,7 @@ export const MOCK_USERS: Record<UserRole, User> = {
   client: { id: "1", name: "Client Account", email: "client@buildflow.com", role: "client" },
   sales_person: { id: "2", name: "Sales Representative", email: "sales@buildflow.com", role: "sales_person" },
   sales_manager: { id: "3", name: "Sales Manager", email: "manager@buildflow.com", role: "sales_manager" },
-  architect: { id: "4", name: "Senior Architect", email: "architect@buildflow.com", role: "architect" },
+  architect: { id: "4", name: "Architect", email: "architect@buildflow.com", role: "architect" },
   structural_engineer: { id: "5", name: "Structural Engineer", email: "structural@buildflow.com", role: "structural_engineer" },
   project_coordinator: { id: "6", name: "Project Coordinator", email: "coordinator@buildflow.com", role: "project_coordinator" },
   site_engineer: { id: "7", name: "Site Engineer", email: "site@buildflow.com", role: "site_engineer" },

@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { AuthProvider, useAuth } from "@/lib/auth";
 import NotFound from "@/pages/not-found";
 import Login from "@/pages/login";
+import Landing from "@/pages/landing";
 import Dashboard from "@/pages/dashboard";
 import Projects from "@/pages/projects";
 import ProjectDetails from "@/pages/project-details";
@@ -19,7 +20,7 @@ import AppShell from "@/components/layout/app-shell";
 
 function PublicRoute() {
   const { user, isLoading } = useAuth();
-  const [, setLocation] = useLocation();
+  const [location, setLocation] = useLocation();
 
   if (isLoading) return null;
 
@@ -28,7 +29,8 @@ function PublicRoute() {
     return null;
   }
 
-  return <Login />;
+  // Show landing page if not logged in
+  return <Landing />;
 }
 
 function ProtectedRoute({ component: Component }: { component: React.ComponentType }) {
@@ -52,8 +54,14 @@ function ProtectedRoute({ component: Component }: { component: React.ComponentTy
 function Router() {
   return (
     <Switch>
+      <Route path="/landing">
+        <Landing />
+      </Route>
       <Route path="/">
         <PublicRoute />
+      </Route>
+      <Route path="/login">
+        <Login />
       </Route>
       <Route path="/dashboard">
         <ProtectedRoute component={Dashboard} />
