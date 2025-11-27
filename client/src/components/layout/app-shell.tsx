@@ -40,7 +40,7 @@ const NAV_ITEMS = {
     { icon: LayoutDashboard, label: "Dashboard", href: "/dashboard" },
     { icon: FolderKanban, label: "All Projects", href: "/projects" },
     { icon: TrendingUp, label: "Analytics", href: "/analytics" },
-    { icon: Box, label: "Procurement", href: "/dashboard" }, 
+    { icon: Box, label: "Procurement", href: "/procurement" }, 
     { icon: Users, label: "Team & Vendors", href: "/team" },
   ],
   sales_manager: [
