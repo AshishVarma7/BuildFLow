@@ -17,6 +17,20 @@ import AttendancePage from "@/pages/attendance";
 import AnalyticsPage from "@/pages/analytics";
 import AppShell from "@/components/layout/app-shell";
 
+function PublicRoute() {
+  const { user, isLoading } = useAuth();
+  const [, setLocation] = useLocation();
+
+  if (isLoading) return null;
+
+  if (user) {
+    setLocation("/dashboard");
+    return null;
+  }
+
+  return <Login />;
+}
+
 function ProtectedRoute({ component: Component }: { component: React.ComponentType }) {
   const { user, isLoading } = useAuth();
   const [, setLocation] = useLocation();
@@ -36,12 +50,10 @@ function ProtectedRoute({ component: Component }: { component: React.ComponentTy
 }
 
 function Router() {
-  const { user } = useAuth();
-
   return (
     <Switch>
       <Route path="/">
-        {user ? <Dashboard /> : <Login />}
+        <PublicRoute />
       </Route>
       <Route path="/dashboard">
         <ProtectedRoute component={Dashboard} />
