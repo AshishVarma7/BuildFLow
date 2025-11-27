@@ -74,7 +74,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setUser(mockUser);
       localStorage.setItem("mock_auth_role", role);
       setIsLoading(false);
-      setLocation("/dashboard");
+      
+      // Role-based redirect
+      const redirectMap: Record<UserRole, string> = {
+        site_engineer: "/daily-logs",
+        project_coordinator: "/dashboard",
+        client: "/dashboard",
+        sales_person: "/dashboard",
+        sales_manager: "/dashboard",
+        architect: "/dashboard",
+        structural_engineer: "/dashboard",
+        vendor: "/dashboard",
+        accountant: "/dashboard",
+        admin: "/dashboard",
+      };
+      
+      setLocation(redirectMap[role]);
     }, 500);
   };
 
