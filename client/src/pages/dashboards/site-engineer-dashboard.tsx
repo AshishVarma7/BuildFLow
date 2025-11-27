@@ -49,7 +49,7 @@ export default function SiteEngineerDashboard() {
         </CardHeader>
         <CardContent>
           <div className="space-y-4">
-            {DAILY_LOGS.slice(0, 5).map((log) => (
+            {DAILY_LOGS.filter(log => log.projectId === project.id).map((log) => (
               <div key={log.id} className="border rounded-lg p-4 hover:bg-muted/30 transition-colors">
                 <div className="flex justify-between items-start mb-3">
                   <div className="flex items-center gap-3">
