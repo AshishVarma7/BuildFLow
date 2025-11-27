@@ -19,27 +19,6 @@ export default function SiteEngineerDashboard() {
 
   return (
     <div className="space-y-8">
-      {/* Project Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gradient-to-r from-primary/5 to-accent/5 p-6 rounded-lg border border-border/50">
-        <div>
-          <h1 className="text-3xl font-heading font-bold text-foreground">{project.name}</h1>
-          <div className="flex items-center gap-2 text-muted-foreground mt-2">
-            <Calendar size={16} />
-            <span>{project.location}</span>
-            <span className="mx-2">•</span>
-            <span className="font-medium text-foreground">{project.progress}% Complete</span>
-          </div>
-        </div>
-        <div className="flex gap-2">
-          <Button variant="outline" asChild>
-            <Link href="/materials/new"><Plus size={16} className="mr-2"/> Material Request</Link>
-          </Button>
-          <Button className="bg-primary hover:bg-primary/90" asChild>
-            <Link href="/daily-logs/new"><Plus size={16} className="mr-2"/> Add Log</Link>
-          </Button>
-        </div>
-      </div>
-
       {/* Daily Logs Section */}
       <Card className="border-l-4 border-l-primary">
         <CardHeader>
@@ -79,6 +58,27 @@ export default function SiteEngineerDashboard() {
           </div>
         </CardContent>
       </Card>
+
+      {/* Project Header */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gradient-to-r from-primary/5 to-accent/5 p-6 rounded-lg border border-border/50">
+        <div>
+          <h1 className="text-3xl font-heading font-bold text-foreground">{project.name}</h1>
+          <div className="flex items-center gap-2 text-muted-foreground mt-2">
+            <Calendar size={16} />
+            <span>{project.location}</span>
+            <span className="mx-2">•</span>
+            <span className="font-medium text-foreground">{project.progress}% Complete</span>
+          </div>
+        </div>
+        <div className="flex gap-2">
+          <Button variant="outline" asChild>
+            <Link href="/materials/new"><Plus size={16} className="mr-2"/> Material Request</Link>
+          </Button>
+          <Button className="bg-primary hover:bg-primary/90" asChild>
+            <Link href="/daily-logs/new"><Plus size={16} className="mr-2"/> Add Log</Link>
+          </Button>
+        </div>
+      </div>
     </div>
   );
 }
