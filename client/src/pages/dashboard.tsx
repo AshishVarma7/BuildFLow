@@ -2,6 +2,7 @@ import { useAuth } from "@/lib/auth";
 import { useLocation } from "wouter";
 import ClientDashboard from "./dashboards/client-dashboard";
 import ProjectCoordinatorDashboard from "./dashboards/project-coordinator-dashboard";
+import SiteEngineerDashboard from "./dashboards/site-engineer-dashboard";
 import SalesDashboard from "./dashboards/sales-dashboard";
 import VendorDashboard from "./dashboards/vendor-dashboard";
 import ArchitectDashboard from "./dashboards/architect-dashboard";
@@ -18,6 +19,8 @@ export default function Dashboard() {
   switch (user.role) {
     case 'client':
       return <ClientDashboard />;
+    case 'site_engineer':
+      return <SiteEngineerDashboard />;
     case 'project_coordinator':
       return <ProjectCoordinatorDashboard />;
     case 'sales_manager':
