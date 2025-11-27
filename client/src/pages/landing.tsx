@@ -27,10 +27,10 @@ export default function Landing() {
           </div>
           <div className="flex gap-3">
             <Button variant="outline" asChild>
-              <Link href="/">Sign In</Link>
+              <Link href="/login">Sign In</Link>
             </Button>
             <Button className="bg-primary hover:bg-primary/90" asChild>
-              <Link href="/">Get Started</Link>
+              <Link href="/login">Get Started</Link>
             </Button>
           </div>
         </div>
@@ -76,12 +76,12 @@ export default function Landing() {
             className="flex gap-4 justify-center mb-12"
           >
             <Button size="lg" className="bg-primary hover:bg-primary/90 text-base font-semibold" asChild>
-              <Link href="/">
+              <Link href="/login">
                 Start Free Trial <ArrowRight size={18} className="ml-2" />
               </Link>
             </Button>
             <Button size="lg" variant="outline" className="text-base font-semibold" asChild>
-              <Link href="/">Watch Demo</Link>
+              <Link href="/login">Watch Demo</Link>
             </Button>
           </motion.div>
 
@@ -212,7 +212,7 @@ export default function Landing() {
             Join thousands of construction professionals already using BUILDFLOW to deliver projects on time and within budget.
           </p>
           <Button size="lg" className="bg-white text-sidebar-primary hover:bg-gray-100 text-base font-semibold" asChild>
-            <Link href="/">
+            <Link href="/login">
               Start Your Free Trial <ArrowRight size={18} className="ml-2" />
             </Link>
           </Button>
