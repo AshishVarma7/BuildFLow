@@ -78,37 +78,41 @@ export default function ProjectCoordinatorDashboard() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Procurement & Action Center */}
         <div className="lg:col-span-1 space-y-6">
-          <Card className="h-full border-l-4 border-l-orange-500">
-            <CardHeader>
-              <CardTitle className="font-heading flex items-center gap-2">
-                <Package size={20} /> Procurement Actions
+          <Card className="h-full border-l-4 border-l-orange-500 shadow-lg">
+            <CardHeader className="pb-3">
+              <CardTitle className="font-heading flex items-center gap-2 text-lg">
+                <Package size={22} className="text-orange-500" /> Pending Approvals
               </CardTitle>
+              <p className="text-xs text-muted-foreground mt-2">{pendingRequests.length} items awaiting your decision</p>
             </CardHeader>
             <CardContent>
-               <div className="space-y-4">
+               <div className="space-y-3 max-h-96 overflow-y-auto">
                  {pendingRequests.length === 0 ? (
-                   <div className="text-center p-4 text-muted-foreground italic">
-                     No pending requests.
+                   <div className="text-center p-6 text-muted-foreground">
+                     <Package size={32} className="mx-auto opacity-20 mb-2" />
+                     <p className="text-sm italic">All caught up! No pending requests.</p>
                    </div>
                  ) : (
                    pendingRequests.map(req => (
-                     <div key={req.id} className="p-3 border rounded-lg bg-background shadow-sm">
-                       <div className="flex justify-between items-start mb-2">
-                         <span className="font-bold text-sm">{req.item}</span>
-                         <span className="text-xs bg-orange-100 text-orange-700 px-2 py-0.5 rounded font-bold">High Priority</span>
+                     <div key={req.id} className="p-4 border border-orange-100 rounded-lg bg-gradient-to-br from-orange-50/50 to-background hover:shadow-md transition-shadow">
+                       <div className="flex justify-between items-start mb-3">
+                         <div>
+                           <span className="font-bold text-sm text-foreground block">{req.item}</span>
+                           <p className="text-xs text-muted-foreground mt-1 font-medium">
+                             {req.quantity} {req.unit} needed by <span className="text-primary">{req.neededBy}</span>
+                           </p>
+                         </div>
+                         <span className="text-xs bg-orange-500 text-white px-2 py-1 rounded-full font-bold">!</span>
                        </div>
-                       <p className="text-xs text-muted-foreground mb-3">
-                         Qty: {req.quantity} {req.unit} • Needed by {req.neededBy}
-                       </p>
                        <div className="flex gap-2">
-                         <Button size="sm" className="w-full bg-green-600 hover:bg-green-700 h-8 text-xs">Approve</Button>
-                         <Button size="sm" variant="outline" className="w-full h-8 text-xs border-red-200 text-red-600 hover:bg-red-50">Reject</Button>
+                         <Button size="sm" className="flex-1 bg-green-600 hover:bg-green-700 text-white h-8 text-xs font-semibold">✓ Approve</Button>
+                         <Button size="sm" className="flex-1 bg-red-100 text-red-600 hover:bg-red-200 h-8 text-xs font-semibold">✕ Reject</Button>
                        </div>
                      </div>
                    ))
                  )}
-                 <Button variant="outline" className="w-full mt-2">View All Material Requests</Button>
                </div>
+               <Button variant="ghost" className="w-full mt-4 text-sm font-medium">View All Requests →</Button>
             </CardContent>
           </Card>
 

@@ -96,7 +96,7 @@ export const PROJECTS: Project[] = [
     budget: 15000000, // ₹1.5 Cr
     spent: 6500000,   // ₹65 L
     location: "Plot 45, Jubilee Hills, Hyderabad",
-    image: "https://images.unsplash.com/photo-1600596542815-2255c30a5b7f?auto=format&fit=crop&q=80&w=800",
+    image: "https://images.unsplash.com/photo-1504437259807-8a88f6ff0511?auto=format&fit=crop&q=80&w=800",
   },
   {
     id: "p2",
