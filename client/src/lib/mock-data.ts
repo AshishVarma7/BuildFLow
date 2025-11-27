@@ -36,6 +36,33 @@ export interface MaterialRequest {
   neededBy: string;
 }
 
+export interface Lead {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  status: "New" | "Contacted" | "Meeting Scheduled" | "Converted" | "Lost";
+  budget: string;
+  notes: string;
+}
+
+export interface Vendor {
+  id: string;
+  name: string;
+  category: string;
+  rating: number;
+  activeOrders: number;
+}
+
+export interface Invoice {
+  id: string;
+  vendorName: string;
+  amount: number;
+  date: string;
+  status: "Pending" | "Paid" | "Overdue";
+  projectId: string;
+}
+
 // Mock Data Store
 export const PROJECTS: Project[] = [
   {
@@ -141,6 +168,23 @@ export const NOTIFICATIONS = [
   { id: 3, title: "Material Request Approved", time: "1d ago", unread: false },
 ];
 
+export const LEADS: Lead[] = [
+  { id: "lead1", name: "Mr. Sharma", email: "sharma@test.com", phone: "+91 9876543210", status: "New", budget: "2Cr", notes: "Looking for a duplex villa" },
+  { id: "lead2", name: "Green Valley School", email: "admin@gvs.edu", phone: "+91 9876543211", status: "Meeting Scheduled", budget: "5Cr", notes: "Extension of school building" },
+  { id: "lead3", name: "Dr. Verma", email: "verma@clinic.com", phone: "+91 9876543212", status: "Contacted", budget: "1.5Cr", notes: "Commercial complex renovation" },
+];
+
+export const VENDORS: Vendor[] = [
+  { id: "v1", name: "BuildMat Supplies", category: "Raw Materials", rating: 4.5, activeOrders: 2 },
+  { id: "v2", name: "Steel Works Ltd", category: "Steel & Iron", rating: 4.8, activeOrders: 1 },
+  { id: "v3", name: "City Electricals", category: "Electrical", rating: 4.2, activeOrders: 0 },
+];
+
+export const INVOICES: Invoice[] = [
+  { id: "inv1", vendorName: "BuildMat Supplies", amount: 45000, date: "2024-05-20", status: "Pending", projectId: "p1" },
+  { id: "inv2", vendorName: "Steel Works Ltd", amount: 120000, date: "2024-05-15", status: "Paid", projectId: "p1" },
+];
+
 export function getDashboardStats(role: UserRole) {
   // Mock logic to return relevant stats per role
   switch (role) {
@@ -161,6 +205,13 @@ export function getDashboardStats(role: UserRole) {
           { label: "Today's Tasks", value: "8", icon: "CheckSquare" },
           { label: "Workers Present", value: "24", icon: "Users" },
           { label: "Material Issues", value: "1", icon: "AlertCircle" },
+        ];
+    case 'sales_manager':
+    case 'sales_person':
+        return [
+          { label: "New Leads", value: "12", icon: "Users" },
+          { label: "Follow-ups Today", value: "4", icon: "Phone" },
+          { label: "Conversion Rate", value: "18%", icon: "TrendingUp" },
         ];
     default:
       return [

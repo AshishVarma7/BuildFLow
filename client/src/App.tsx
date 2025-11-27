@@ -10,6 +10,9 @@ import Projects from "@/pages/projects";
 import ProjectDetails from "@/pages/project-details";
 import DailyLogForm from "@/pages/daily-log-form";
 import MaterialRequestForm from "@/pages/material-request-form";
+import LeadsPage from "@/pages/leads";
+import DocumentsPage from "@/pages/documents";
+import TeamPage from "@/pages/team";
 import AppShell from "@/components/layout/app-shell";
 
 function ProtectedRoute({ component: Component }: { component: React.ComponentType }) {
@@ -52,6 +55,15 @@ function Router() {
       </Route>
       <Route path="/materials/new">
         <ProtectedRoute component={MaterialRequestForm} />
+      </Route>
+      <Route path="/leads">
+        <ProtectedRoute component={LeadsPage} />
+      </Route>
+      <Route path="/documents">
+        <ProtectedRoute component={DocumentsPage} />
+      </Route>
+      <Route path="/team">
+        <ProtectedRoute component={TeamPage} />
       </Route>
       {/* Add more routes here as we build them */}
       <Route component={NotFound} />

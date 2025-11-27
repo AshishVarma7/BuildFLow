@@ -3,12 +3,14 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useState } from "react";
-import { HardHat, ArrowRight, CheckCircle2 } from "lucide-react";
+import { HardHat, ArrowRight, CheckCircle2, UserPlus } from "lucide-react";
 import { motion } from "framer-motion";
+import { Input } from "@/components/ui/input";
 
 export default function Login() {
   const { login, isLoading } = useAuth();
   const [selectedRole, setSelectedRole] = useState<UserRole>("client");
+  const [isSignup, setIsSignup] = useState(false);
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
@@ -58,13 +60,35 @@ export default function Login() {
       <div className="w-full lg:w-1/2 flex items-center justify-center p-8 bg-background">
         <Card className="w-full max-w-md shadow-xl border-0 bg-card/50 backdrop-blur-sm">
           <CardHeader className="space-y-1 pb-6">
-            <CardTitle className="text-2xl font-heading tracking-wide">Welcome Back</CardTitle>
+            <div className="flex justify-between items-center">
+              <CardTitle className="text-2xl font-heading tracking-wide">
+                {isSignup ? "Create Account" : "Welcome Back"}
+              </CardTitle>
+              <Button 
+                variant="ghost" 
+                size="sm" 
+                className="text-xs text-primary"
+                onClick={() => setIsSignup(!isSignup)}
+              >
+                {isSignup ? "Already have an account?" : "Need an account?"}
+              </Button>
+            </div>
             <CardDescription>
-              Enter your credentials to access the construction portal.
+              {isSignup 
+                ? "Join the platform to manage your construction projects." 
+                : "Enter your credentials to access the construction portal."}
             </CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleLogin} className="space-y-6">
+              
+              {isSignup && (
+                 <div className="space-y-2">
+                   <label className="text-sm font-medium text-muted-foreground">Full Name</label>
+                   <Input placeholder="John Doe" />
+                 </div>
+              )}
+
               <div className="space-y-2">
                 <label className="text-sm font-medium text-muted-foreground">Select Role (Demo Mode)</label>
                 <Select 
@@ -103,7 +127,7 @@ export default function Login() {
               >
                 {isLoading ? "Authenticating..." : (
                   <span className="flex items-center gap-2">
-                    Sign In <ArrowRight size={16} />
+                    {isSignup ? "Sign Up" : "Sign In"} <ArrowRight size={16} />
                   </span>
                 )}
               </Button>

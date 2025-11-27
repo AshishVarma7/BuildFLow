@@ -11,7 +11,10 @@ import {
   LogOut, 
   Menu,
   HardHat,
-  Building2
+  Building2,
+  Phone,
+  Box,
+  CheckSquare
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -23,24 +26,33 @@ const NAV_ITEMS = {
   client: [
     { icon: LayoutDashboard, label: "Overview", href: "/dashboard" },
     { icon: Building2, label: "My Project", href: "/projects/p1" },
-    { icon: FileText, label: "Bills & Docs", href: "/documents" },
+    { icon: FileText, label: "Documents", href: "/documents" },
   ],
   site_engineer: [
     { icon: LayoutDashboard, label: "Dashboard", href: "/dashboard" },
-    { icon: ClipboardList, label: "Add Daily Log", href: "/daily-logs/new" },
-    { icon: Truck, label: "Request Material", href: "/materials/new" },
-    { icon: FolderKanban, label: "My Projects", href: "/projects" },
+    { icon: ClipboardList, label: "Daily Logs", href: "/projects/p1" }, // Redirects to project details for logs
+    { icon: Truck, label: "Material Requests", href: "/materials/new" },
+    { icon: Users, label: "Attendance", href: "/team" },
   ],
   project_coordinator: [
     { icon: LayoutDashboard, label: "Dashboard", href: "/dashboard" },
     { icon: FolderKanban, label: "All Projects", href: "/projects" },
-    { icon: Truck, label: "Procurement", href: "/materials" },
+    { icon: Box, label: "Procurement", href: "/dashboard" }, // Included in dashboard
+    { icon: CheckSquare, label: "Approvals", href: "/dashboard" }, // Included in dashboard
     { icon: Users, label: "Team & Vendors", href: "/team" },
   ],
   sales_manager: [
     { icon: LayoutDashboard, label: "Sales Dashboard", href: "/dashboard" },
-    { icon: Users, label: "Leads", href: "/leads" },
+    { icon: Phone, label: "Leads", href: "/leads" },
     { icon: FolderKanban, label: "Projects", href: "/projects" },
+  ],
+  sales_person: [
+    { icon: LayoutDashboard, label: "Sales Dashboard", href: "/dashboard" },
+    { icon: Phone, label: "My Leads", href: "/leads" },
+  ],
+  vendor: [
+    { icon: LayoutDashboard, label: "Orders", href: "/dashboard" },
+    { icon: Truck, label: "Deliveries", href: "/dashboard" },
   ],
   // Fallback for others
   default: [
