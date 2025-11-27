@@ -27,7 +27,7 @@ export default function AccountantDashboard() {
             <div className="flex justify-between items-start">
               <div>
                 <p className="text-sm font-medium opacity-70 uppercase">Total Budget</p>
-                <h3 className="text-3xl font-bold mt-2">${(totalBudget / 1000000).toFixed(2)}M</h3>
+                <h3 className="text-3xl font-bold mt-2">₹{(totalBudget / 10000000).toFixed(2)} Cr</h3>
               </div>
               <div className="p-2 bg-white/10 rounded-lg">
                 <DollarSign size={24} />
@@ -40,7 +40,7 @@ export default function AccountantDashboard() {
             <div className="flex justify-between items-start">
               <div>
                 <p className="text-sm font-medium text-muted-foreground uppercase">Total Expenses</p>
-                <h3 className="text-3xl font-bold mt-2">${(totalSpent / 1000000).toFixed(2)}M</h3>
+                <h3 className="text-3xl font-bold mt-2">₹{(totalSpent / 100000).toFixed(2)} L</h3>
               </div>
               <div className="p-2 bg-red-100 text-red-600 rounded-lg">
                 <ArrowDownRight size={24} />
@@ -54,7 +54,7 @@ export default function AccountantDashboard() {
             <div className="flex justify-between items-start">
               <div>
                 <p className="text-sm font-medium text-muted-foreground uppercase">Pending Invoices</p>
-                <h3 className="text-3xl font-bold mt-2">$165k</h3>
+                <h3 className="text-3xl font-bold mt-2">₹1.65 L</h3>
               </div>
               <div className="p-2 bg-orange-100 text-orange-600 rounded-lg">
                 <FileText size={24} />
@@ -85,8 +85,8 @@ export default function AccountantDashboard() {
                      </div>
                    </div>
                    <div className="text-right pl-4">
-                     <p className="font-mono font-bold text-sm">${(project.spent / 1000).toFixed(0)}k</p>
-                     <p className="text-xs text-muted-foreground">of ${(project.budget / 1000).toFixed(0)}k</p>
+                     <p className="font-mono font-bold text-sm">₹{(project.spent / 100000).toFixed(1)}L</p>
+                     <p className="text-xs text-muted-foreground">of ₹{(project.budget / 100000).toFixed(0)}L</p>
                    </div>
                 </div>
               ))}
@@ -108,7 +108,7 @@ export default function AccountantDashboard() {
                       <p className="text-xs text-muted-foreground">Date: {inv.date}</p>
                     </div>
                     <div className="text-right">
-                      <p className="font-bold">${inv.amount.toLocaleString()}</p>
+                      <p className="font-bold">₹{inv.amount.toLocaleString()}</p>
                       <span className={`text-[10px] px-2 py-0.5 rounded uppercase font-bold ${
                         inv.status === 'Paid' ? 'bg-green-100 text-green-700' : 'bg-orange-100 text-orange-700'
                       }`}>{inv.status}</span>

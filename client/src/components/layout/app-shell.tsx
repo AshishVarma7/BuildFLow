@@ -16,7 +16,8 @@ import {
   Box,
   CheckSquare,
   Layers,
-  File
+  File,
+  TrendingUp
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -38,7 +39,8 @@ const NAV_ITEMS = {
   ],
   project_coordinator: [
     { icon: LayoutDashboard, label: "Dashboard", href: "/dashboard" },
-    { icon: FolderKanban, label: "All Projects", href: "/projects" }, // Redirects to main dashboard which acts as project list
+    { icon: FolderKanban, label: "All Projects", href: "/projects" },
+    { icon: TrendingUp, label: "Analytics", href: "/analytics" },
     { icon: Box, label: "Procurement", href: "/dashboard" }, 
     { icon: Users, label: "Team & Vendors", href: "/team" },
   ],

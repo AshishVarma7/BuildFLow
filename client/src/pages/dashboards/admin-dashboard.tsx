@@ -28,7 +28,7 @@ export default function AdminDashboard() {
             <div className="p-3 bg-green-100 text-green-600 rounded-lg"><DollarSign size={24}/></div>
             <div>
               <p className="text-sm text-muted-foreground">Revenue</p>
-              <h3 className="text-2xl font-bold">$12.5M</h3>
+              <h3 className="text-2xl font-bold">₹12.5 Cr</h3>
             </div>
           </CardContent>
         </Card>
@@ -82,7 +82,7 @@ export default function AdminDashboard() {
                        }`}>{p.status}</span>
                      </td>
                      <td className="px-6 py-4">{p.progress}%</td>
-                     <td className="px-6 py-4">${(p.budget/1000).toFixed(0)}k</td>
+                     <td className="px-6 py-4">₹{(p.budget/10000000).toFixed(2)} Cr</td>
                      <td className="px-6 py-4">
                        <Link href={`/projects/${p.id}`} className="text-primary hover:underline">View</Link>
                      </td>

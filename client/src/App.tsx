@@ -14,6 +14,7 @@ import LeadsPage from "@/pages/leads";
 import DocumentsPage from "@/pages/documents";
 import TeamPage from "@/pages/team";
 import AttendancePage from "@/pages/attendance";
+import AnalyticsPage from "@/pages/analytics";
 import AppShell from "@/components/layout/app-shell";
 
 function ProtectedRoute({ component: Component }: { component: React.ComponentType }) {
@@ -68,6 +69,9 @@ function Router() {
       </Route>
       <Route path="/attendance">
         <ProtectedRoute component={AttendancePage} />
+      </Route>
+      <Route path="/analytics">
+        <ProtectedRoute component={AnalyticsPage} />
       </Route>
       {/* Add more routes here as we build them */}
       <Route component={NotFound} />

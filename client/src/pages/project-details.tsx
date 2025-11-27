@@ -1,9 +1,9 @@
 import { useRoute, Link } from "wouter";
-import { PROJECTS, DAILY_LOGS, MATERIAL_REQUESTS } from "@/lib/mock-data";
+import { PROJECTS, DAILY_LOGS, MATERIAL_REQUESTS, BOQ_DATA } from "@/lib/mock-data";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ArrowLeft, Calendar, MapPin, DollarSign, FileText, Box, CheckSquare, HardHat, Upload, Layers, FileImage } from "lucide-react";
+import { ArrowLeft, Calendar, MapPin, DollarSign, FileText, Box, CheckSquare, HardHat, Upload, Layers, FileImage, TrendingUp } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/lib/auth";
 
@@ -16,6 +16,7 @@ export default function ProjectDetails() {
 
   const projectLogs = DAILY_LOGS.filter(l => l.projectId === project.id);
   const projectMaterials = MATERIAL_REQUESTS.filter(m => m.projectId === project.id);
+  const projectBOQ = BOQ_DATA.filter(b => b.projectId === project.id);
 
   const isArchitect = user?.role === 'architect';
   const isStructural = user?.role === 'structural_engineer';
@@ -76,7 +77,7 @@ export default function ProjectDetails() {
             <CardContent className="p-6">
               <p className="text-sm text-muted-foreground uppercase tracking-wider">Budget Used</p>
               <p className="text-2xl font-heading font-bold mt-1">
-                ${(project.spent / 1000).toFixed(1)}k <span className="text-sm text-muted-foreground font-sans font-normal">/ ${(project.budget / 1000).toFixed(0)}k</span>
+                ₹{(project.spent / 100000).toFixed(1)}L <span className="text-sm text-muted-foreground font-sans font-normal">/ ₹{(project.budget / 100000).toFixed(0)}L</span>
               </p>
               <div className="h-1 w-full bg-secondary mt-3 rounded-full overflow-hidden">
                 <div className="h-full bg-primary" style={{ width: `${(project.spent / project.budget) * 100}%` }}></div>
@@ -121,6 +122,7 @@ export default function ProjectDetails() {
           {/* Common Tabs (conditionally hidden) */}
           {!isArchitect && !isStructural && !isAccountant && (
              <>
+               <TabsTrigger value="boq" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:text-primary data-[state=active]:bg-transparent px-0 py-3 font-heading tracking-wide text-lg">BOQ & Costs</TabsTrigger>
                <TabsTrigger value="logs" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:text-primary data-[state=active]:bg-transparent px-0 py-3 font-heading tracking-wide text-lg">Daily Logs</TabsTrigger>
                <TabsTrigger value="materials" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:text-primary data-[state=active]:bg-transparent px-0 py-3 font-heading tracking-wide text-lg">Material Requests</TabsTrigger>
              </>
@@ -238,6 +240,57 @@ export default function ProjectDetails() {
                </Card>
              ))}
            </div>
+        </TabsContent>
+
+        <TabsContent value="boq" className="mt-6">
+           <Card>
+             <CardHeader>
+               <CardTitle className="font-heading">Bill of Quantities (BOQ)</CardTitle>
+             </CardHeader>
+             <CardContent>
+               <div className="overflow-x-auto">
+                 <table className="w-full text-sm text-left">
+                   <thead className="bg-muted text-muted-foreground font-heading uppercase text-xs">
+                     <tr>
+                       <th className="px-6 py-4">Item</th>
+                       <th className="px-6 py-4">Unit</th>
+                       <th className="px-6 py-4">Est. Qty</th>
+                       <th className="px-6 py-4">Used Qty</th>
+                       <th className="px-6 py-4">Est. Rate</th>
+                       <th className="px-6 py-4">Current Rate</th>
+                       <th className="px-6 py-4">Variance</th>
+                     </tr>
+                   </thead>
+                   <tbody className="divide-y">
+                     {projectBOQ.length > 0 ? projectBOQ.map((item) => {
+                       const rateDiff = ((item.currentRate - item.estimatedRate) / item.estimatedRate) * 100;
+                       return (
+                         <tr key={item.id} className="hover:bg-muted/20">
+                           <td className="px-6 py-4 font-medium">{item.item}</td>
+                           <td className="px-6 py-4">{item.unit}</td>
+                           <td className="px-6 py-4">{item.estimatedQty}</td>
+                           <td className="px-6 py-4">{item.usedQty}</td>
+                           <td className="px-6 py-4">₹{item.estimatedRate}</td>
+                           <td className="px-6 py-4">₹{item.currentRate}</td>
+                           <td className="px-6 py-4">
+                              <span className={`flex items-center gap-1 font-bold ${rateDiff > 0 ? 'text-red-600' : 'text-green-600'}`}>
+                                {rateDiff > 0 ? <TrendingUp size={14}/> : null} {rateDiff > 0 ? '+' : ''}{rateDiff.toFixed(1)}%
+                              </span>
+                           </td>
+                         </tr>
+                       );
+                     }) : (
+                       <tr>
+                         <td colSpan={7} className="px-6 py-8 text-center text-muted-foreground italic">
+                           No BOQ items added yet.
+                         </td>
+                       </tr>
+                     )}
+                   </tbody>
+                 </table>
+               </div>
+             </CardContent>
+           </Card>
         </TabsContent>
 
         <TabsContent value="logs" className="mt-6">

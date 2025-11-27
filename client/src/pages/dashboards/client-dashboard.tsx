@@ -35,8 +35,8 @@ export default function ClientDashboard() {
         <Card className="border-l-4 border-l-accent">
           <CardContent className="p-6">
             <p className="text-sm font-medium text-muted-foreground uppercase">Financials</p>
-            <h3 className="text-2xl font-heading font-bold mt-1">${(myProject.spent / 1000).toFixed(1)}k Used</h3>
-            <p className="text-xs text-muted-foreground mt-2">of ${(myProject.budget / 1000).toFixed(1)}k Budget</p>
+            <h3 className="text-2xl font-heading font-bold mt-1">₹{(myProject.spent / 100000).toFixed(1)}L Used</h3>
+            <p className="text-xs text-muted-foreground mt-2">of ₹{(myProject.budget / 100000).toFixed(1)}L Budget</p>
           </CardContent>
         </Card>
         <Card className="border-l-4 border-l-green-600">
