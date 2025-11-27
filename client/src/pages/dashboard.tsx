@@ -4,6 +4,10 @@ import SiteEngineerDashboard from "./dashboards/site-engineer-dashboard";
 import ProjectCoordinatorDashboard from "./dashboards/project-coordinator-dashboard";
 import SalesDashboard from "./dashboards/sales-dashboard";
 import VendorDashboard from "./dashboards/vendor-dashboard";
+import ArchitectDashboard from "./dashboards/architect-dashboard";
+import StructuralEngineerDashboard from "./dashboards/structural-engineer-dashboard";
+import AccountantDashboard from "./dashboards/accountant-dashboard";
+import AdminDashboard from "./dashboards/admin-dashboard";
 
 export default function Dashboard() {
   const { user } = useAuth();
@@ -23,8 +27,15 @@ export default function Dashboard() {
       return <SalesDashboard />;
     case 'vendor':
       return <VendorDashboard />;
+    case 'architect':
+      return <ArchitectDashboard />;
+    case 'structural_engineer':
+      return <StructuralEngineerDashboard />;
+    case 'accountant':
+      return <AccountantDashboard />;
+    case 'admin':
+      return <AdminDashboard />;
     default:
-      // Fallback for other roles or generic admin view (can be expanded later)
       return <ProjectCoordinatorDashboard />;
   }
 }

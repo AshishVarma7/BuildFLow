@@ -3,9 +3,10 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useState } from "react";
-import { HardHat, ArrowRight, CheckCircle2, UserPlus } from "lucide-react";
+import { HardHat, ArrowRight, CheckCircle2 } from "lucide-react";
 import { motion } from "framer-motion";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 export default function Login() {
   const { login, isLoading } = useAuth();
@@ -18,7 +19,7 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen w-full flex">
+    <div className="min-h-screen w-full flex bg-background">
       {/* Left Side - Hero Image */}
       <div className="hidden lg:flex w-1/2 bg-sidebar-primary relative items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&q=80&w=2000')] bg-cover bg-center opacity-20 mix-blend-overlay"></div>
@@ -58,10 +59,10 @@ export default function Login() {
 
       {/* Right Side - Login Form */}
       <div className="w-full lg:w-1/2 flex items-center justify-center p-8 bg-background">
-        <Card className="w-full max-w-md shadow-xl border-0 bg-card/50 backdrop-blur-sm">
+        <Card className="w-full max-w-md shadow-2xl border-0 bg-card/50 backdrop-blur-sm">
           <CardHeader className="space-y-1 pb-6">
             <div className="flex justify-between items-center">
-              <CardTitle className="text-2xl font-heading tracking-wide">
+              <CardTitle className="text-2xl font-heading tracking-wide text-primary">
                 {isSignup ? "Create Account" : "Welcome Back"}
               </CardTitle>
               <Button 
@@ -84,13 +85,13 @@ export default function Login() {
               
               {isSignup && (
                  <div className="space-y-2">
-                   <label className="text-sm font-medium text-muted-foreground">Full Name</label>
+                   <Label>Full Name</Label>
                    <Input placeholder="John Doe" />
                  </div>
               )}
 
               <div className="space-y-2">
-                <label className="text-sm font-medium text-muted-foreground">Select Role (Demo Mode)</label>
+                <Label>Select Role (Demo Mode)</Label>
                 <Select 
                   value={selectedRole} 
                   onValueChange={(val) => setSelectedRole(val as UserRole)}
@@ -110,19 +111,21 @@ export default function Login() {
               </div>
 
               <div className="space-y-2">
-                <label className="text-sm font-medium text-muted-foreground">Password</label>
-                <input 
+                <Label>Email Address</Label>
+                <Input type="email" placeholder="name@company.com" defaultValue={MOCK_USERS[selectedRole].email} />
+              </div>
+
+              <div className="space-y-2">
+                <Label>Password</Label>
+                <Input 
                   type="password" 
-                  className="flex h-12 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                   placeholder="••••••••"
-                  disabled
                 />
-                <p className="text-[10px] text-muted-foreground uppercase tracking-wider">Password disabled for demo</p>
               </div>
 
               <Button 
                 type="submit" 
-                className="w-full h-12 text-base font-medium bg-primary hover:bg-primary/90"
+                className="w-full h-12 text-base font-medium bg-primary hover:bg-primary/90 shadow-lg shadow-primary/20"
                 disabled={isLoading}
               >
                 {isLoading ? "Authenticating..." : (

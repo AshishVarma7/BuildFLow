@@ -31,7 +31,7 @@ export interface MaterialRequest {
   item: string;
   quantity: number;
   unit: string;
-  status: "Pending" | "Approved" | "Ordered" | "Delivered";
+  status: "Pending" | "Approved" | "Rejected" | "Ordered" | "Delivered";
   requestedBy: string;
   neededBy: string;
 }
@@ -63,12 +63,21 @@ export interface Invoice {
   projectId: string;
 }
 
+export interface AttendanceRecord {
+  id: string;
+  name: string;
+  role: string;
+  status: "Present" | "Absent" | "Late";
+  checkIn: string;
+  checkOut?: string;
+}
+
 // Mock Data Store
 export const PROJECTS: Project[] = [
   {
     id: "p1",
     name: "Skyline Villa",
-    clientName: "John Client",
+    clientName: "Client Account",
     status: "Construction",
     progress: 45,
     startDate: "2024-01-15",
@@ -80,7 +89,7 @@ export const PROJECTS: Project[] = [
   {
     id: "p2",
     name: "Riverside Apartments",
-    clientName: "Estate Grp",
+    clientName: "Estate Group",
     status: "Planning",
     progress: 15,
     startDate: "2024-03-01",
@@ -115,7 +124,7 @@ export const DAILY_LOGS: DailyLog[] = [
       "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&q=80&w=400",
       "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&q=80&w=400"
     ],
-    author: "Sam Site"
+    author: "Site Engineer"
   },
   {
     id: "l2",
@@ -125,7 +134,7 @@ export const DAILY_LOGS: DailyLog[] = [
     notes: "Material delivery delayed. Worked on site cleanup and safety checks.",
     progressUpdate: 44,
     images: [],
-    author: "Sam Site"
+    author: "Site Engineer"
   }
 ];
 
@@ -137,7 +146,7 @@ export const MATERIAL_REQUESTS: MaterialRequest[] = [
     quantity: 50,
     unit: "bags",
     status: "Pending",
-    requestedBy: "Sam Site",
+    requestedBy: "Site Engineer",
     neededBy: "2024-05-25"
   },
   {
@@ -147,7 +156,7 @@ export const MATERIAL_REQUESTS: MaterialRequest[] = [
     quantity: 200,
     unit: "kg",
     status: "Approved",
-    requestedBy: "Sam Site",
+    requestedBy: "Site Engineer",
     neededBy: "2024-05-28"
   },
     {
@@ -157,7 +166,7 @@ export const MATERIAL_REQUESTS: MaterialRequest[] = [
     quantity: 5000,
     unit: "pcs",
     status: "Ordered",
-    requestedBy: "Sam Site",
+    requestedBy: "Site Engineer",
     neededBy: "2024-06-01"
   }
 ];
@@ -185,8 +194,14 @@ export const INVOICES: Invoice[] = [
   { id: "inv2", vendorName: "Steel Works Ltd", amount: 120000, date: "2024-05-15", status: "Paid", projectId: "p1" },
 ];
 
+export const ATTENDANCE: AttendanceRecord[] = [
+  { id: "w1", name: "John Smith", role: "Foreman", status: "Present", checkIn: "08:00 AM" },
+  { id: "w2", name: "David Lee", role: "Mason", status: "Present", checkIn: "08:15 AM" },
+  { id: "w3", name: "Mike Johnson", role: "Laborer", status: "Absent", checkIn: "--" },
+  { id: "w4", name: "Sarah Connor", role: "Safety Officer", status: "Present", checkIn: "08:30 AM" },
+];
+
 export function getDashboardStats(role: UserRole) {
-  // Mock logic to return relevant stats per role
   switch (role) {
     case 'client':
       return [
@@ -213,6 +228,30 @@ export function getDashboardStats(role: UserRole) {
           { label: "Follow-ups Today", value: "4", icon: "Phone" },
           { label: "Conversion Rate", value: "18%", icon: "TrendingUp" },
         ];
+    case 'architect':
+      return [
+        { label: "Pending Designs", value: "3", icon: "FileText" },
+        { label: "Revisions", value: "1", icon: "Activity" },
+        { label: "Approved", value: "12", icon: "CheckSquare" },
+      ];
+    case 'structural_engineer':
+      return [
+        { label: "Site Reports", value: "5", icon: "FileText" },
+        { label: "Pending Analysis", value: "2", icon: "Activity" },
+        { label: "Safety Audits", value: "8", icon: "CheckSquare" },
+      ];
+    case 'accountant':
+      return [
+        { label: "Pending Invoices", value: "4", icon: "FileText" },
+        { label: "Total Expenses", value: "$850k", icon: "DollarSign" },
+        { label: "Budget Variance", value: "+2%", icon: "Activity" },
+      ];
+    case 'admin':
+      return [
+        { label: "Total Projects", value: "12", icon: "Folder" },
+        { label: "Total Revenue", value: "$25M", icon: "DollarSign" },
+        { label: "Active Users", value: "45", icon: "Users" },
+      ];
     default:
       return [
         { label: "Total Projects", value: "12", icon: "Folder" },

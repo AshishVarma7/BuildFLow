@@ -14,7 +14,9 @@ import {
   Building2,
   Phone,
   Box,
-  CheckSquare
+  CheckSquare,
+  Layers,
+  File
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -30,15 +32,14 @@ const NAV_ITEMS = {
   ],
   site_engineer: [
     { icon: LayoutDashboard, label: "Dashboard", href: "/dashboard" },
-    { icon: ClipboardList, label: "Daily Logs", href: "/projects/p1" }, // Redirects to project details for logs
+    { icon: ClipboardList, label: "Daily Logs", href: "/projects/p1" }, 
     { icon: Truck, label: "Material Requests", href: "/materials/new" },
-    { icon: Users, label: "Attendance", href: "/team" },
+    { icon: Users, label: "Attendance", href: "/attendance" },
   ],
   project_coordinator: [
     { icon: LayoutDashboard, label: "Dashboard", href: "/dashboard" },
-    { icon: FolderKanban, label: "All Projects", href: "/projects" },
-    { icon: Box, label: "Procurement", href: "/dashboard" }, // Included in dashboard
-    { icon: CheckSquare, label: "Approvals", href: "/dashboard" }, // Included in dashboard
+    { icon: FolderKanban, label: "All Projects", href: "/projects" }, // Redirects to main dashboard which acts as project list
+    { icon: Box, label: "Procurement", href: "/dashboard" }, 
     { icon: Users, label: "Team & Vendors", href: "/team" },
   ],
   sales_manager: [
@@ -49,6 +50,24 @@ const NAV_ITEMS = {
   sales_person: [
     { icon: LayoutDashboard, label: "Sales Dashboard", href: "/dashboard" },
     { icon: Phone, label: "My Leads", href: "/leads" },
+  ],
+  architect: [
+    { icon: LayoutDashboard, label: "Studio", href: "/dashboard" },
+    { icon: Layers, label: "Designs", href: "/dashboard" },
+  ],
+  structural_engineer: [
+    { icon: LayoutDashboard, label: "Analysis", href: "/dashboard" },
+    { icon: FileText, label: "Reports", href: "/dashboard" },
+  ],
+  accountant: [
+    { icon: LayoutDashboard, label: "Financials", href: "/dashboard" },
+    { icon: FileText, label: "Invoices", href: "/dashboard" },
+    { icon: File, label: "Documents", href: "/documents" },
+  ],
+  admin: [
+    { icon: LayoutDashboard, label: "Admin Panel", href: "/dashboard" },
+    { icon: FolderKanban, label: "All Projects", href: "/dashboard" },
+    { icon: Users, label: "User Management", href: "/team" },
   ],
   vendor: [
     { icon: LayoutDashboard, label: "Orders", href: "/dashboard" },

@@ -38,18 +38,18 @@ export const useAuth = () => {
   return context;
 };
 
-// Mock users for the demo
+// Mock users with clean names
 export const MOCK_USERS: Record<UserRole, User> = {
-  client: { id: "1", name: "John Client", email: "client@example.com", role: "client" },
-  sales_person: { id: "2", name: "Sarah Sales", email: "sales@example.com", role: "sales_person" },
-  sales_manager: { id: "3", name: "Mike Manager", email: "manager@example.com", role: "sales_manager" },
-  architect: { id: "4", name: "Alice Architect", email: "architect@example.com", role: "architect" },
-  structural_engineer: { id: "5", name: "Steve Structure", email: "structural@example.com", role: "structural_engineer" },
-  project_coordinator: { id: "6", name: "Paul Coordinator", email: "pc@example.com", role: "project_coordinator" },
-  site_engineer: { id: "7", name: "Sam Site", email: "site@example.com", role: "site_engineer" },
-  vendor: { id: "8", name: "Victor Vendor", email: "vendor@example.com", role: "vendor" },
-  accountant: { id: "9", name: "Anna Accountant", email: "accountant@example.com", role: "accountant" },
-  admin: { id: "10", name: "Admin User", email: "admin@example.com", role: "admin" },
+  client: { id: "1", name: "Client Account", email: "client@buildflow.com", role: "client" },
+  sales_person: { id: "2", name: "Sales Representative", email: "sales@buildflow.com", role: "sales_person" },
+  sales_manager: { id: "3", name: "Sales Manager", email: "manager@buildflow.com", role: "sales_manager" },
+  architect: { id: "4", name: "Senior Architect", email: "architect@buildflow.com", role: "architect" },
+  structural_engineer: { id: "5", name: "Structural Engineer", email: "structural@buildflow.com", role: "structural_engineer" },
+  project_coordinator: { id: "6", name: "Project Coordinator", email: "coordinator@buildflow.com", role: "project_coordinator" },
+  site_engineer: { id: "7", name: "Site Engineer", email: "site@buildflow.com", role: "site_engineer" },
+  vendor: { id: "8", name: "Vendor Partner", email: "vendor@buildflow.com", role: "vendor" },
+  accountant: { id: "9", name: "Accountant", email: "finance@buildflow.com", role: "accountant" },
+  admin: { id: "10", name: "Administrator", email: "admin@buildflow.com", role: "admin" },
 };
 
 export function AuthProvider({ children }: { children: ReactNode }) {
