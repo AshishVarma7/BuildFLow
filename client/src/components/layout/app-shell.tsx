@@ -32,7 +32,6 @@ const NAV_ITEMS = {
     { icon: FileText, label: "Documents", href: "/documents" },
   ],
   site_engineer: [
-    { icon: LayoutDashboard, label: "Dashboard", href: "/dashboard" },
     { icon: ClipboardList, label: "Daily Logs", href: "/projects/p1" }, 
     { icon: Truck, label: "Material Requests", href: "/materials/new" },
     { icon: Users, label: "Attendance", href: "/attendance" },

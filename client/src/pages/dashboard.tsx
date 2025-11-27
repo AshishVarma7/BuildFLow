@@ -11,15 +11,8 @@ import AdminDashboard from "./dashboards/admin-dashboard";
 
 export default function Dashboard() {
   const { user } = useAuth();
-  const [, setLocation] = useLocation();
   
   if (!user) return null;
-
-  // Redirect site engineers to projects
-  if (user.role === 'site_engineer') {
-    setLocation("/projects");
-    return null;
-  }
 
   // Route to specific dashboard based on role
   switch (user.role) {
