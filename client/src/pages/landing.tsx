@@ -31,7 +31,7 @@ export default function Landing() {
             <Button variant="outline" onClick={() => setLocation("/login")} data-testid="button-signin" size="sm" className="text-xs sm:text-sm h-9 sm:h-10">
               Sign In
             </Button>
-            <Button className="bg-primary hover:bg-primary/90" onClick={() => setLocation("/login")} data-testid="button-get-started" size="sm" className="text-xs sm:text-sm h-9 sm:h-10">
+            <Button className="bg-primary hover:bg-primary/90 text-xs sm:text-sm h-9 sm:h-10" onClick={() => setLocation("/login")} data-testid="button-get-started" size="sm">
               Get Started
             </Button>
           </div>

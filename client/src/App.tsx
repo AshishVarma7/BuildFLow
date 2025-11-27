@@ -39,11 +39,13 @@ function ProtectedRoute({ component: Component }: { component: React.ComponentTy
   const { user, isLoading } = useAuth();
   const [, setLocation] = useLocation();
 
-  if (isLoading) return null;
+  if (isLoading) {
+    return <div className="min-h-screen" />;
+  }
 
   if (!user) {
-    setLocation("/");
-    return <Login />;
+    setLocation("/login");
+    return null;
   }
 
   return (
