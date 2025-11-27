@@ -19,9 +19,9 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen w-full flex bg-background">
+    <div className="min-h-screen w-full flex flex-col lg:flex-row bg-background">
       {/* Left Side - Hero Image */}
-      <div className="hidden lg:flex w-1/2 bg-sidebar-primary relative items-center justify-center overflow-hidden">
+      <div className="hidden lg:flex w-full lg:w-1/2 bg-sidebar-primary relative items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&q=80&w=2000')] bg-cover bg-center opacity-20 mix-blend-overlay"></div>
         <div className="absolute inset-0 bg-gradient-to-br from-sidebar-primary/90 to-black/50"></div>
         
@@ -58,52 +58,51 @@ export default function Login() {
       </div>
 
       {/* Right Side - Login Form */}
-      <div className="w-full lg:w-1/2 flex items-center justify-center p-8 bg-background">
+      <div className="w-full lg:w-1/2 flex items-center justify-center p-4 sm:p-6 md:p-8 bg-background min-h-screen lg:min-h-auto">
         <Card className="w-full max-w-md shadow-2xl border-0 bg-card/50 backdrop-blur-sm">
-          <CardHeader className="space-y-1 pb-6">
-            <div className="flex justify-between items-center">
-              <CardTitle className="text-2xl font-heading tracking-wide text-primary">
+          <CardHeader className="space-y-1 pb-6 px-4 sm:px-6">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+              <CardTitle className="text-xl sm:text-2xl font-heading tracking-wide text-primary">
                 {isSignup ? "Create Account" : "Welcome Back"}
               </CardTitle>
               <Button 
                 variant="ghost" 
                 size="sm" 
-                className="text-xs text-primary"
+                className="text-xs text-primary whitespace-nowrap"
                 onClick={() => setIsSignup(!isSignup)}
               >
                 {isSignup ? "Already have an account?" : "Need an account?"}
               </Button>
             </div>
-            <CardDescription>
+            <CardDescription className="text-sm">
               {isSignup 
                 ? "Join the platform to manage your construction projects." 
                 : "Enter your credentials to access the construction portal."}
             </CardDescription>
           </CardHeader>
-          <CardContent>
-            <form onSubmit={handleLogin} className="space-y-6">
+          <CardContent className="px-4 sm:px-6">
+            <form onSubmit={handleLogin} className="space-y-4 sm:space-y-6">
               
               {isSignup && (
                  <div className="space-y-2">
-                   <Label>Full Name</Label>
-                   <Input placeholder="John Doe" />
+                   <Label className="text-sm">Full Name</Label>
+                   <Input placeholder="John Doe" className="h-10 sm:h-12 text-base" />
                  </div>
               )}
 
               <div className="space-y-2">
-                <Label>Select Role (Demo Mode)</Label>
+                <Label className="text-sm">Select Role (Demo Mode)</Label>
                 <Select 
                   value={selectedRole} 
                   onValueChange={(val) => setSelectedRole(val as UserRole)}
                 >
-                  <SelectTrigger className="h-12 border-input bg-background">
+                  <SelectTrigger className="h-10 sm:h-12 border-input bg-background text-base">
                     <SelectValue placeholder="Select a role" />
                   </SelectTrigger>
                   <SelectContent>
                     {Object.values(MOCK_USERS).map((user) => (
                       <SelectItem key={user.role} value={user.role}>
-                        <span className="font-medium">{user.name}</span>
-                        <span className="ml-2 text-xs text-muted-foreground">({user.role})</span>
+                        <span className="font-medium text-sm">{user.name}</span>
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -111,22 +110,24 @@ export default function Login() {
               </div>
 
               <div className="space-y-2">
-                <Label>Email Address</Label>
-                <Input type="email" placeholder="name@company.com" defaultValue={MOCK_USERS[selectedRole].email} />
+                <Label className="text-sm">Email Address</Label>
+                <Input type="email" placeholder="name@company.com" defaultValue={MOCK_USERS[selectedRole].email} className="h-10 sm:h-12 text-base" />
               </div>
 
               <div className="space-y-2">
-                <Label>Password</Label>
+                <Label className="text-sm">Password</Label>
                 <Input 
                   type="password" 
                   placeholder="••••••••"
+                  className="h-10 sm:h-12 text-base"
                 />
               </div>
 
               <Button 
                 type="submit" 
-                className="w-full h-12 text-base font-medium bg-primary hover:bg-primary/90 shadow-lg shadow-primary/20"
+                className="w-full h-10 sm:h-12 text-sm sm:text-base font-medium bg-primary hover:bg-primary/90 shadow-lg shadow-primary/20 mt-2"
                 disabled={isLoading}
+                data-testid="button-signin-submit"
               >
                 {isLoading ? "Authenticating..." : (
                   <span className="flex items-center gap-2">

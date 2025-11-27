@@ -103,19 +103,19 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         </h1>
       </div>
 
-      <div className="flex-1 py-6 px-4 space-y-1">
+      <div className="flex-1 py-4 sm:py-6 px-3 sm:px-4 space-y-1">
         {navItems.map((item) => (
           <Link key={item.href} href={item.href}>
             <div 
               className={cn(
-                "flex items-center gap-3 px-4 py-3 rounded-md transition-colors cursor-pointer font-medium text-sm",
+                "flex items-center gap-3 px-3 sm:px-4 py-2 sm:py-3 rounded-md transition-colors cursor-pointer font-medium text-xs sm:text-sm min-h-10 touch-target",
                 location === item.href 
                   ? "bg-sidebar-primary text-sidebar-primary-foreground shadow-md" 
                   : "text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
               )}
             >
-              <item.icon size={18} />
-              {item.label}
+              <item.icon size={18} className="flex-shrink-0" />
+              <span className="truncate">{item.label}</span>
             </div>
           </Link>
         ))}
@@ -167,7 +167,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Main Content */}
       <main className="flex-1 overflow-auto relative w-full h-screen">
-        <div className="max-w-7xl mx-auto p-4 md:p-8 pt-16 md:pt-8">
+        <div className="max-w-7xl mx-auto p-3 sm:p-4 md:p-8 pt-16 sm:pt-16 md:pt-8">
           {children}
         </div>
       </main>
