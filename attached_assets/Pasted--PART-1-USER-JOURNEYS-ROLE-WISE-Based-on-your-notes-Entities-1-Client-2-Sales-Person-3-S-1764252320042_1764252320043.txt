@@ -1,0 +1,169 @@
+🚀 PART 1: USER JOURNEYS (ROLE-WISE)
+Based on your notes:
+✔ Entities:
+1. Client
+2. Sales Person
+3. Sales Manager
+4. Architect
+5. Project Coordinator
+6. Structural Engineer (freelancer)
+7. Site Engineer
+8. Vendors
+9. Accountant
+Below are the exact user journeys for each role.
+---
+🧍‍♂️ 1. CLIENT – User Journey
+1. Receives project initiation from company
+→ Added by Sales Manager→ Pays advance
+→ System generates project profile for client
+2. Client Dashboard Access
+View project status
+View images uploaded by site engineer
+View timeline
+View materials used summary (high-level)
+View all bills (uploaded by accountant)
+View government approval docs
+Request design change through a form
+3. Client Request Change
+Opens “Raise Change Request”
+Describes change (text + optional sketch)
+Request goes to project coordinator + architect
+Marked as pending → approved → rejected
+4. Client Notifications
+Phase completion
+Daily/weekly progress summary
+Funds required next
+---
+🧑‍💼 2. SALES PERSON – User JourneyEnter client lead → Add client contact
+Update lead status
+When client is ready → Move to “Sales Manager”
+After payment → Mark project as “Confirmed”
+---
+👨‍💼 3. SALES MANAGER – User Journey
+View all active leads
+Convert lead → project
+Enter advance payment details
+Assign architect and structural engineer
+Hand off project to Project Coordinator
+---
+🏛 4. ARCHITECT – User Journey
+Receives project description
+Uploads floor plan, 3D plan, interior plan
+Uploads final approved drawings
+Uploads structural drawings (from structural engineer)
+Uploads revisions
+Communicates clarifications with project coordinator---
+🧑‍🔬 5. STRUCTURAL ENGINEER – User Journey
+Visits site
+Uploads soil report
+Uploads structural analysis report
+Uploads structural drawings (AutoCAD/PDF)
+Communicates clarifications
+---
+🧑‍💼 6. PROJECT COORDINATOR – User Journey (MAIN USER)
+Before construction:
+Reviews architect drawings
+Prepares BOQ
+Uploads BOQ
+Assigns site engineer
+Creates WhatsApp-like project group (internal)
+During construction:
+Receives daily logs
+Approves material requests
+Chooses vendor
+Sends PO to vendorTracks delivery
+Updates purchase records
+Checks phase completion
+Approves contractor payments
+Updates client dashboard
+---
+🧑‍🔧 7. SITE ENGINEER – User Journey (Second most important)
+Daily:
+Upload daily log (photos + notes + progress %)
+Upload work done per phase
+Submit material requests (quantity + reason)
+Manage contractor attendance
+Mark issues on site
+When material request is created:
+→ Goes to project coordinator
+→ PC approves
+→ Vendor receives order
+---
+🛒 8. VENDOR – User Journey
+Receives purchase order
+Accepts or DeclinesUpdates delivery timeline
+Uploads delivery proof
+Marks delivery “Completed”
+---
+📊 9. ACCOUNTANT – User Journey
+Uploads bills
+Approves vendor invoices
+Tracks client payments
+Tracks project-wise expenses
+Generates expenditure reports
+---
+🚀 PART 2: FULL UI/UX SCREEN MAP (ALL SCREENS)
+This is the core of your MVP.
+---
+🏠 APP MODULES
+A. Client App (Web + Mobile)
+B. Staff App (Project Coordinator, Site Engineer)
+C. Admin App (Builder Management)
+D. Vendor App (Web + WhatsApp integration)---
+📱 A. CLIENT UI SCREENS
+1. Login / OTP Login
+2. Project Dashboard
+Progress %
+Phase timeline
+Latest images
+Next milestone
+Funds required
+3. Daily Logs Gallery
+4. Bills & Documents
+5. Change Request Page
+6. Notifications Page
+---
+🛠 B. SITE ENGINEER UI SCREENS
+1. Login
+2. My Projects
+3. Daily Log Form
+Photos upload
+Notes
+WeatherProgress %
+4. Material Request Form
+Material
+Quantity
+Reason
+Needed by date
+5. Contractor Attendance
+6. Work Progress Tracking (Checklist per phase)
+7. Issue Reporting
+---
+🧑‍💼 C. PROJECT COORDINATOR UI SCREENS
+1. Dashboard
+All projects
+Delayed items
+Pending approvals
+Material requests
+2. Project Overview
+3. BOQ Page
+Editable table
+Planned vs Actual4. Material Requests Page
+5. Vendor Assignment Page
+6. Delivery Status Page
+7. Daily Logs Review Page
+8. Contractor Payment Approval Page
+9. Document Management
+---
+🧑‍💼 D. ADMIN / BUILDER UI SCREENS
+1. User Management
+2. Projects Dashboard
+3. Financial Overview
+4. Reports
+---
+🚚 E. VENDOR PORTAL UI SCREENS
+1. PO Received
+2. Accept/Reject
+3. Delivery Timeline Update
+4. Upload Delivery Photo
+5. Invoice Upload
