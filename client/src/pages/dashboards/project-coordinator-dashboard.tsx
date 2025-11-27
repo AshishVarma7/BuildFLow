@@ -61,37 +61,6 @@ export default function ProjectCoordinatorDashboard() {
         </Card>
       </div>
 
-      {/* Quick Links */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <Card className="shadow-lg border-l-4 border-l-accent">
-          <CardHeader>
-            <CardTitle className="font-heading flex items-center gap-2">
-              <Package size={22} className="text-accent" /> Go to Procurement
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-sm text-muted-foreground mb-4">Manage all material requests, approvals, and order tracking</p>
-            <Button className="w-full bg-accent hover:bg-accent/90" asChild>
-              <Link href="/procurement">View Procurement Dashboard →</Link>
-            </Button>
-          </CardContent>
-        </Card>
-
-        <Card className="shadow-lg border-l-4 border-l-primary">
-          <CardHeader>
-            <CardTitle className="font-heading flex items-center gap-2">
-              <TrendingUp size={22} className="text-primary" /> Analytics & Reports
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-sm text-muted-foreground mb-4">View cost trends, BOQ variance, and project analytics</p>
-            <Button className="w-full bg-primary hover:bg-primary/90" asChild>
-              <Link href="/analytics">View Analytics →</Link>
-            </Button>
-          </CardContent>
-        </Card>
-      </div>
-
       {/* All Projects */}
       <div className="space-y-6">
         <div>
