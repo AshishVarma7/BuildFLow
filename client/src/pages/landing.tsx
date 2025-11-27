@@ -1,9 +1,11 @@
 import { Button } from "@/components/ui/button";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { HardHat, Zap, Users, TrendingUp, ArrowRight, Building2, BarChart3, Shield, Truck } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function Landing() {
+  const [, setLocation] = useLocation();
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: { opacity: 1, transition: { staggerChildren: 0.2 } }
@@ -26,11 +28,11 @@ export default function Landing() {
             <h1 className="font-heading text-2xl font-bold text-primary">BUILDFLOW</h1>
           </div>
           <div className="flex gap-3">
-            <Button variant="outline" asChild>
-              <Link href="/login">Sign In</Link>
+            <Button variant="outline" onClick={() => setLocation("/login")} data-testid="button-signin">
+              Sign In
             </Button>
-            <Button className="bg-primary hover:bg-primary/90" asChild>
-              <Link href="/login">Get Started</Link>
+            <Button className="bg-primary hover:bg-primary/90" onClick={() => setLocation("/login")} data-testid="button-get-started">
+              Get Started
             </Button>
           </div>
         </div>
@@ -75,13 +77,11 @@ export default function Landing() {
             variants={itemVariants}
             className="flex gap-4 justify-center mb-12"
           >
-            <Button size="lg" className="bg-primary hover:bg-primary/90 text-base font-semibold" asChild>
-              <Link href="/login">
-                Start Free Trial <ArrowRight size={18} className="ml-2" />
-              </Link>
+            <Button size="lg" className="bg-primary hover:bg-primary/90 text-base font-semibold" onClick={() => setLocation("/login")} data-testid="button-start-trial">
+              Start Free Trial <ArrowRight size={18} className="ml-2" />
             </Button>
-            <Button size="lg" variant="outline" className="text-base font-semibold" asChild>
-              <Link href="/login">Watch Demo</Link>
+            <Button size="lg" variant="outline" className="text-base font-semibold" onClick={() => setLocation("/login")} data-testid="button-watch-demo">
+              Watch Demo
             </Button>
           </motion.div>
 
@@ -211,10 +211,8 @@ export default function Landing() {
           <p className="text-lg opacity-80 mb-8 max-w-2xl mx-auto">
             Join thousands of construction professionals already using BUILDFLOW to deliver projects on time and within budget.
           </p>
-          <Button size="lg" className="bg-white text-sidebar-primary hover:bg-gray-100 text-base font-semibold" asChild>
-            <Link href="/login">
-              Start Your Free Trial <ArrowRight size={18} className="ml-2" />
-            </Link>
+          <Button size="lg" className="bg-white text-sidebar-primary hover:bg-gray-100 text-base font-semibold" onClick={() => setLocation("/login")} data-testid="button-cta-trial">
+            Start Your Free Trial <ArrowRight size={18} className="ml-2" />
           </Button>
         </motion.div>
       </section>
