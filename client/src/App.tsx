@@ -16,6 +16,7 @@ import DocumentsPage from "@/pages/documents";
 import TeamPage from "@/pages/team";
 import AttendancePage from "@/pages/attendance";
 import AnalyticsPage from "@/pages/analytics";
+import ProcurementPage from "@/pages/procurement";
 import AppShell from "@/components/layout/app-shell";
 
 function PublicRoute() {
@@ -92,6 +93,9 @@ function Router() {
       </Route>
       <Route path="/analytics">
         <ProtectedRoute component={AnalyticsPage} />
+      </Route>
+      <Route path="/procurement">
+        <ProtectedRoute component={ProcurementPage} />
       </Route>
       {/* Add more routes here as we build them */}
       <Route component={NotFound} />
