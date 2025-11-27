@@ -1,16 +1,59 @@
-import { Switch, Route } from "wouter";
+import { Switch, Route, useLocation } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
-import { TooltipProvider } from "@/components/ui/tooltip";
+import { AuthProvider, useAuth } from "@/lib/auth";
 import NotFound from "@/pages/not-found";
+import Login from "@/pages/login";
+import Dashboard from "@/pages/dashboard";
+import Projects from "@/pages/projects";
+import ProjectDetails from "@/pages/project-details";
+import DailyLogForm from "@/pages/daily-log-form";
+import MaterialRequestForm from "@/pages/material-request-form";
+import AppShell from "@/components/layout/app-shell";
+
+function ProtectedRoute({ component: Component }: { component: React.ComponentType }) {
+  const { user, isLoading } = useAuth();
+  const [, setLocation] = useLocation();
+
+  if (isLoading) return null;
+
+  if (!user) {
+    setLocation("/");
+    return <Login />;
+  }
+
+  return (
+    <AppShell>
+      <Component />
+    </AppShell>
+  );
+}
 
 function Router() {
+  const { user } = useAuth();
+
   return (
     <Switch>
-      {/* Add pages below */}
-      {/* <Route path="/" component={Home}/> */}
-      {/* Fallback to 404 */}
+      <Route path="/">
+        {user ? <Dashboard /> : <Login />}
+      </Route>
+      <Route path="/dashboard">
+        <ProtectedRoute component={Dashboard} />
+      </Route>
+      <Route path="/projects">
+        <ProtectedRoute component={Projects} />
+      </Route>
+      <Route path="/projects/:id">
+        <ProtectedRoute component={ProjectDetails} />
+      </Route>
+      <Route path="/daily-logs/new">
+        <ProtectedRoute component={DailyLogForm} />
+      </Route>
+      <Route path="/materials/new">
+        <ProtectedRoute component={MaterialRequestForm} />
+      </Route>
+      {/* Add more routes here as we build them */}
       <Route component={NotFound} />
     </Switch>
   );
@@ -19,10 +62,10 @@ function Router() {
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
+      <AuthProvider>
         <Router />
-      </TooltipProvider>
+        <Toaster />
+      </AuthProvider>
     </QueryClientProvider>
   );
 }
